@@ -14,8 +14,14 @@ variable "repositories" {
     concurrent_build_limit = optional(number, 20)
     skip_webhook_creation  = optional(bool, true)
     enable_docker_server   = optional(bool, false)
+    build_timeout          = optional(number, 60)
   }))
   default = {}
+
+  validation {
+    condition     = alltrue([for repo in values(var.repositories) : repo.build_timeout >= 5 && repo.build_timeout <= 2160])
+    error_message = "Each repository's build_timeout must be between 5 and 2160 minutes."
+  }
 }
 
 # Single-repo mode: Use these when not using repositories map (legacy/backward compat)
@@ -250,6 +256,17 @@ variable "concurrent_build_limit" {
   validation {
     condition     = var.concurrent_build_limit >= 1 && var.concurrent_build_limit <= 100
     error_message = "Concurrent build limit must be between 1 and 100."
+  }
+}
+
+variable "build_timeout" {
+  description = "Minutes before CodeBuild stops a runner build, which ends the GitHub Actions job it is running (ignored if repositories map is provided)"
+  type        = number
+  default     = 60
+
+  validation {
+    condition     = var.build_timeout >= 5 && var.build_timeout <= 2160
+    error_message = "Build timeout must be between 5 and 2160 minutes."
   }
 }
 

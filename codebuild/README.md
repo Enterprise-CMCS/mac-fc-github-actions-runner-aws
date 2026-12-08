@@ -317,6 +317,7 @@ repositories = {
     concurrent_build_limit = optional(number)          # Default: 20
     skip_webhook_creation  = optional(bool)           # Default: true
     enable_docker_server   = optional(bool)           # Default: false
+    build_timeout          = optional(number)         # Default: 60 (minutes, 5-2160)
   }
 }
 ```
@@ -356,6 +357,7 @@ repositories = {
 | `compute_type` | CodeBuild compute instance type | `string` | `"BUILD_GENERAL1_MEDIUM"` | See [Compute Types](#compute-types) |
 | `build_image` | Docker image for the CodeBuild environment | `string` | `"aws/codebuild/standard:7.0"` | Any valid CodeBuild image |
 | `concurrent_build_limit` | Maximum number of concurrent builds allowed | `number` | `20` | 1-100 |
+| `build_timeout` | Minutes before CodeBuild stops a runner build. The GitHub Actions job on that runner ends with "The self-hosted runner lost communication with the server". Set it per repository in multi-repo mode | `number` | `60` | 5-2160 |
 | `log_retention_days` | CloudWatch log retention period in days | `number` | `7` | 1, 3, 5, 7, 14, 30, 60, 90, 120, 150, 180, 365, 400, 545, 731, 1827, 3653 |
 
 ### Docker Configuration
