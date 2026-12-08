@@ -14,6 +14,7 @@ locals {
       concurrent_build_limit = var.concurrent_build_limit
       skip_webhook_creation  = var.skip_webhook_creation
       enable_docker_server   = var.enable_docker_server
+      build_timeout          = var.build_timeout
     }
   }
 
@@ -404,6 +405,7 @@ resource "aws_codebuild_project" "runner" {
   description            = "GitHub Actions runner for ${var.github_owner}/${each.value.github_repository}"
   service_role           = aws_iam_role.codebuild.arn
   concurrent_build_limit = each.value.concurrent_build_limit
+  build_timeout          = each.value.build_timeout
 
   artifacts {
     type = "NO_ARTIFACTS"
