@@ -16,7 +16,7 @@
   "organization": "Centers for Medicare & Medicaid Services",
   "repositoryURL": "https://github.com/Enterprise-CMCS/mac-fc-github-actions-runner-aws",
   "projectURL": "",
-  "repositoryHost": "github.com/CMS-Enterprise",
+  "repositoryHost": "github.com/Enterprise-CMCS",
   "repositoryVisibility": "public",
   "vcs": "git",
   "laborHours": 4049,
